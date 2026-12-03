@@ -153,6 +153,8 @@ input{flex:1 1 220px}
 .vote button svg{width:18px;height:18px}
 .vote button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
 @media(max-width:860px){.fbx{grid-template-columns:minmax(0,1fr)}}
+.fab{position:fixed;left:16px;bottom:16px;z-index:25;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;background:var(--green);color:#fff;font:700 15px "Instrument Sans",sans-serif;text-decoration:none;box-shadow:0 10px 24px #0004;transform:translateY(90px);opacity:0;transition:transform .35s,opacity .35s}
+.fab.on{transform:none;opacity:1}.fab svg{width:18px;height:18px}
 /* ficha */
 .ov{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 .ov.open{display:flex}
@@ -265,6 +267,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-bet
   <div class="navs"><button id="pv" aria-label="Anterior">‹</button><button id="nx" aria-label="Próximo">›</button></div>
 </div></section>
 
+<section class="band fb" id="opiniao" hidden><div class="wrap fbx">
+  <div class="rv"><h2>Sua opinião faz o guia melhor</h2><p class="lede">Leva 20 segundos. A gente lê todas as respostas e usa para escolher o que entra no guia do próximo mês.</p></div>
+  <form class="fbf rv" id="fbf" novalidate>
+    <div><p class="q" id="q1">Este guia te ajudou a escolher o que assistir?</p><div class="stars" id="stars" role="radiogroup" aria-labelledby="q1"></div><div class="stars-l" id="starsl"></div></div>
+    <div><p class="q">O que podemos melhorar?</p><div class="chips" id="fbch" style="width:auto"></div></div>
+    <label><span class="q" style="display:block">Quer deixar um comentário? <span style="font-weight:400;color:var(--mute)">(opcional)</span></span><textarea id="fbc" maxlength="800" placeholder="Sugestões de filmes, séries, o que achou do guia…"></textarea></label>
+    <button class="btn" type="submit" id="fbs">Enviar minha opinião</button>
+    <p class="fbmsg" id="fbm" aria-live="polite"></p>
+  </form>
+</div></section>
+
 <section class="band" id="indicacoes"><div class="wrap">
   <h2 class="rv">Catálogo com nota</h2>
   <p class="lede rv">Lançamentos e clássicos que valem o play. Filtre por tipo, gênero ou plataforma, busque pelo nome e toque num ingresso para ver a ficha.</p>
@@ -279,23 +292,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-bet
   <p class="note">Notas de 0 a 10 dadas pela Portubras TV (opinião editorial). Os catálogos mudam com frequência e variam entre Brasil e Portugal: confira a disponibilidade no app antes de assistir.</p>
 </div></section>
 
-<section class="band fb" id="opiniao" hidden><div class="wrap fbx">
-  <div class="rv"><h2>Sua opinião faz o guia melhor</h2><p class="lede">Leva 20 segundos. A gente lê todas as respostas e usa para escolher o que entra no guia do próximo mês.</p></div>
-  <form class="fbf rv" id="fbf" novalidate>
-    <div><p class="q" id="q1">Este guia te ajudou a escolher o que assistir?</p><div class="stars" id="stars" role="radiogroup" aria-labelledby="q1"></div><div class="stars-l" id="starsl"></div></div>
-    <div><p class="q">O que podemos melhorar?</p><div class="chips" id="fbch" style="width:auto"></div></div>
-    <label><span class="q" style="display:block">Quer deixar um comentário? <span style="font-weight:400;color:var(--mute)">(opcional)</span></span><textarea id="fbc" maxlength="800" placeholder="Sugestões de filmes, séries, o que achou do guia…"></textarea></label>
-    <button class="btn" type="submit" id="fbs">Enviar minha opinião</button>
-    <p class="fbmsg" id="fbm" aria-live="polite"></p>
-  </form>
-</div></section>
-
 <div class="flagline"></div>
 <footer class="band"><div class="wrap">
   <span class="logo"><svg><use href="#logo"/></svg><span class="wm">PORTU<b>BRAS</b><i>TV</i></span></span>
   <span>Guia de filmes e séries · atualizado em dezembro de 2026 · audiência: Nielsen</span>
 </div></footer>
 
+<a class="fab" id="fab" href="#opiniao" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5-4.9-4.5 6.6-.8z"/></svg>Avalie o guia</a>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="sh-t">
   <div class="sheet"><header><h2 id="sh-t"></h2><div id="sh-m"></div><button class="x" id="sh-x" aria-label="Fechar">×</button></header><div class="bd" id="sh-b"></div></div>
 </div>
@@ -309,9 +312,9 @@ const V="Verifique no app";
 /* ===== PESQUISA DE SATISFAÇÃO (Google Forms) =====
    Preencha url com o endereço .../formResponse do formulário e os códigos entry.XXXX de cada pergunta.
    Com url vazio, a seção de opinião e os votos ficam escondidos. */
-const FORM={url:"",nota:"",melhorar:"",comentario:"",titulo:"",voto:""};
+const FORM={url:"https://docs.google.com/forms/d/e/1FAIpQLScOgGMVwcBt_4lP9mEoNIJX3ZnKT-EjTkiGHBXuHcvyu-t5cA/formResponse",nota:"entry.442629193",melhorar:"entry.106443990",comentario:"entry.1689739901",titulo:"entry.1686829990",voto:"entry.1695977274"};
 const fbOn=!!FORM.url;
-async function sendForm(data){const fd=new FormData();for(const[k,v]of Object.entries(data)){if(!FORM[k])continue;[].concat(v).forEach(x=>fd.append(FORM[k],x))}
+async function sendForm(data){const fd=new FormData();for(const[k,v]of Object.entries(data)){if(!FORM[k])continue;fd.append(FORM[k],[].concat(v).join(', '))}
  await fetch(FORM.url,{method:'POST',mode:'no-cors',body:fd})}
 /* tema claro/escuro */
 const root=document.documentElement,thm=document.getElementById('thm'),thmI=document.getElementById('thm-i'),thmL=document.getElementById('thm-l');
@@ -572,6 +575,10 @@ document.getElementById('sh-b').addEventListener('click',async e=>{const b=e.tar
 /* formulário de opinião */
 if(fbOn){
  document.getElementById('opiniao').hidden=false;document.getElementById('nav-op').hidden=false;
+ const fab=document.getElementById('fab');let done=false;try{done=localStorage.getItem('pb-fb')==='1'}catch(_){}
+ if(!done){fab.hidden=false;const opi=document.getElementById('opiniao');let inView=false;
+  new IntersectionObserver(es=>{inView=es[0].isIntersecting;upd()}).observe(opi);
+  const upd=()=>fab.classList.toggle('on',!done&&!inView&&scrollY>innerHeight*.8);addEventListener('scroll',upd,{passive:true});window.__fbDone=()=>{done=true;upd();fab.hidden=true}}
  const STAR='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5-4.9-4.5 6.6-.8z"/></svg>';
  const LBL=['','Não ajudou','Ajudou pouco','Ajudou mais ou menos','Ajudou bastante','Ajudou muito!'];
  let nota=0;const st=document.getElementById('stars'),sl=document.getElementById('starsl');
@@ -585,7 +592,7 @@ if(fbOn){
  f.addEventListener('submit',async e=>{e.preventDefault();if(!nota){m.textContent='Escolha de 1 a 5 estrelas para enviar.';st.querySelector('button').focus();return}
   const mel=[...ch.querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent),com=document.getElementById('fbc').value.trim();
   const btn=document.getElementById('fbs');btn.disabled=true;m.textContent='Enviando…';
-  try{await sendForm({nota:String(nota),melhorar:mel,comentario:com});f.innerHTML='<div class="fbok"><b>Obrigado!</b>Sua opinião chegou para a equipe Portubras.</div>'}
+  try{await sendForm({nota:String(nota),melhorar:mel,comentario:com});f.innerHTML='<div class="fbok"><b>Obrigado!</b>Sua opinião chegou para a equipe Portubras.</div>';try{localStorage.setItem('pb-fb','1')}catch(_){}window.__fbDone&&window.__fbDone()}
   catch(_){btn.disabled=false;m.textContent='Não foi possível enviar agora. Tente de novo em instantes.'}});
 }
 }
