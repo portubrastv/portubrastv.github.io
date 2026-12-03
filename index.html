@@ -135,6 +135,24 @@ input{flex:1 1 220px}
 .empty{grid-column:1/-1;padding:34px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:16px}
 .note{font-size:13px;color:var(--mute);margin-top:20px}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+.fb{background:var(--soft)}
+.fbx{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:start}
+.fbf{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);display:grid;gap:18px}
+.fbf .q{font-weight:700;margin:0 0 8px}
+.stars{display:flex;gap:6px}
+.stars button{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;color:var(--line);transition:transform .15s,color .15s}
+.stars button svg{width:28px;height:28px}
+.stars button.on{color:var(--yel);border-color:var(--yel)}
+.stars button:hover{transform:scale(1.08)}
+.stars-l{font-size:14px;color:var(--mute);margin-top:6px;min-height:1.3em}
+.fbf textarea{width:100%;min-height:96px;font:16px "Instrument Sans",sans-serif;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.fbmsg{margin:0;font-size:14px;color:var(--mute);min-height:1.2em}
+.fbok{text-align:center;padding:20px 10px}.fbok b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:30px;color:var(--green);margin-bottom:6px}
+.vote{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line);font-weight:600}
+.vote button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Instrument Sans",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.vote button svg{width:18px;height:18px}
+.vote button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+@media(max-width:860px){.fbx{grid-template-columns:minmax(0,1fr)}}
 /* ficha */
 .ov{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 .ov.open{display:flex}
@@ -173,7 +191,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-bet
 
 <nav><div class="wrap">
   <a class="logo" href="#inicio" aria-label="Portubras TV, início"><svg><use href="#logo"/></svg><span class="wm">PORTU<b>BRAS</b><i>TV</i></span></a>
-  <div class="nl"><a class="l" href="#universos">Universos</a><a class="l" href="#roleta">Roleta</a><a class="l" href="#tendencias">Tendências</a><a class="l" href="#novidades">Estreias</a><a class="l" href="#top">Top 10</a><a class="l" href="#indicacoes">Catálogo</a></div>
+  <div class="nl"><a class="l" href="#universos">Universos</a><a class="l" href="#roleta">Roleta</a><a class="l" href="#tendencias">Tendências</a><a class="l" href="#novidades">Estreias</a><a class="l" href="#top">Top 10</a><a class="l" href="#indicacoes">Catálogo</a><a class="l" href="#opiniao" id="nav-op" hidden>Opinião</a></div>
   <button class="thm" id="thm" type="button" aria-label="Mudar para tema escuro"><svg id="thm-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"></svg><span id="thm-l">Escuro</span></button>
 </div></nav>
 <div class="flagline"></div>
@@ -261,6 +279,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-bet
   <p class="note">Notas de 0 a 10 dadas pela Portubras TV (opinião editorial). Os catálogos mudam com frequência e variam entre Brasil e Portugal: confira a disponibilidade no app antes de assistir.</p>
 </div></section>
 
+<section class="band fb" id="opiniao" hidden><div class="wrap fbx">
+  <div class="rv"><h2>Sua opinião faz o guia melhor</h2><p class="lede">Leva 20 segundos. A gente lê todas as respostas e usa para escolher o que entra no guia do próximo mês.</p></div>
+  <form class="fbf rv" id="fbf" novalidate>
+    <div><p class="q" id="q1">Este guia te ajudou a escolher o que assistir?</p><div class="stars" id="stars" role="radiogroup" aria-labelledby="q1"></div><div class="stars-l" id="starsl"></div></div>
+    <div><p class="q">O que podemos melhorar?</p><div class="chips" id="fbch" style="width:auto"></div></div>
+    <label><span class="q" style="display:block">Quer deixar um comentário? <span style="font-weight:400;color:var(--mute)">(opcional)</span></span><textarea id="fbc" maxlength="800" placeholder="Sugestões de filmes, séries, o que achou do guia…"></textarea></label>
+    <button class="btn" type="submit" id="fbs">Enviar minha opinião</button>
+    <p class="fbmsg" id="fbm" aria-live="polite"></p>
+  </form>
+</div></section>
+
 <div class="flagline"></div>
 <footer class="band"><div class="wrap">
   <span class="logo"><svg><use href="#logo"/></svg><span class="wm">PORTU<b>BRAS</b><i>TV</i></span></span>
@@ -277,6 +306,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const fmt=n=>n.toFixed(1).replace('.',',');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const V="Verifique no app";
+/* ===== PESQUISA DE SATISFAÇÃO (Google Forms) =====
+   Preencha url com o endereço .../formResponse do formulário e os códigos entry.XXXX de cada pergunta.
+   Com url vazio, a seção de opinião e os votos ficam escondidos. */
+const FORM={url:"",nota:"",melhorar:"",comentario:"",titulo:"",voto:""};
+const fbOn=!!FORM.url;
+async function sendForm(data){const fd=new FormData();for(const[k,v]of Object.entries(data)){if(!FORM[k])continue;[].concat(v).forEach(x=>fd.append(FORM[k],x))}
+ await fetch(FORM.url,{method:'POST',mode:'no-cors',body:fd})}
 /* tema claro/escuro */
 const root=document.documentElement,thm=document.getElementById('thm'),thmI=document.getElementById('thm-i'),thmL=document.getElementById('thm-l');
 const SUN='<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>';
@@ -517,13 +553,41 @@ function openSheet(t){if(!t)return;if(!ov.classList.contains('open'))last=docume
  const sim=t[8].split(',').map(x=>x.trim()).filter(Boolean);
  document.getElementById('sh-b').innerHTML=`<p style="margin:0;font-size:17px">${esc(t[6])}</p>
   ${t[4]!=null?`<div><dl><dt>Nota Portubras</dt><dd>${fmt(t[4])} / 10</dd></dl><div class="bar" style="margin-top:8px"><i id="sh-bar"></i></div></div>`:`<dl><dt>Nota Portubras</dt><dd>Ainda sem nota: estreia recente</dd></dl>`}
-  <dl><dt>Onde ver</dt><dd>${esc(t[5])}</dd><dt>Bom para</dt><dd>${esc(t[7].map(moodName).join(', '))}</dd></dl>  <div><div class="meta" style="margin-bottom:8px">Se curtir, veja também</div><div class="row">${sim.map(n=>byName(n)?`<button class="chip" data-s="${esc(n)}">${esc(n)}</button>`:`<span class="chip" style="display:inline-flex;align-items:center;cursor:default">${esc(n)}</span>`).join('')}</div></div>`;
+  <dl><dt>Onde ver</dt><dd>${esc(t[5])}</dd><dt>Bom para</dt><dd>${esc(t[7].map(moodName).join(', '))}</dd></dl>  <div><div class="meta" style="margin-bottom:8px">Se curtir, veja também</div><div class="row">${sim.map(n=>byName(n)?`<button class="chip" data-s="${esc(n)}">${esc(n)}</button>`:`<span class="chip" style="display:inline-flex;align-items:center;cursor:default">${esc(n)}</span>`).join('')}</div></div>
+  <div class="vote" ${fbOn?'':'hidden'}><span>Essa indicação foi útil?</span><button type="button" data-v="Gostei" aria-pressed="${voted(t[0])==='Gostei'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4-8a2.5 2.5 0 0 1 3 2.5V9h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18 21H7"/></svg>Sim</button><button type="button" data-v="Não gostei" aria-pressed="${voted(t[0])==='Não gostei'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V3h4v11zM17 14l-4 8a2.5 2.5 0 0 1-3-2.5V15H4.5a2 2 0 0 1-2-2.3l1.4-8A2 2 0 0 1 6 3h11"/></svg>Não</button></div>`;
  ov.classList.add('open');document.getElementById('sh-x').focus();
  const bar=document.getElementById('sh-bar');if(bar)requestAnimationFrame(()=>requestAnimationFrame(()=>bar.style.width=t[4]*10+'%'))}
 function closeSheet(){ov.classList.remove('open');if(last)last.focus()}
 document.getElementById('sh-x').onclick=closeSheet;
 ov.addEventListener('click',e=>{if(e.target===ov)closeSheet();const s=e.target.closest('[data-s]');if(s)openSheet(byName(s.dataset.s))});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))closeSheet()});
+/* votos nas fichas */
+const votes=(()=>{try{return JSON.parse(localStorage.getItem('pb-votes')||'{}')}catch(e){return{}}})();
+function voted(n){return votes[n]||''}
+document.getElementById('sh-b').addEventListener('click',async e=>{const b=e.target.closest('.vote [data-v]');if(!b)return;const n=document.getElementById('sh-t').textContent,v=b.dataset.v;
+ if(votes[n]===v)return;votes[n]=v;try{localStorage.setItem('pb-votes',JSON.stringify(votes))}catch(_){}
+ b.parentElement.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ try{await sendForm({titulo:n,voto:v})}catch(_){}
+ const sp=b.parentElement.querySelector('span');sp.textContent='Obrigado pelo voto!'});
+/* formulário de opinião */
+if(fbOn){
+ document.getElementById('opiniao').hidden=false;document.getElementById('nav-op').hidden=false;
+ const STAR='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5-4.9-4.5 6.6-.8z"/></svg>';
+ const LBL=['','Não ajudou','Ajudou pouco','Ajudou mais ou menos','Ajudou bastante','Ajudou muito!'];
+ let nota=0;const st=document.getElementById('stars'),sl=document.getElementById('starsl');
+ const paint=()=>{[...st.children].forEach((b,i)=>{b.classList.toggle('on',i<nota);b.setAttribute('aria-checked',i+1===nota)});sl.textContent=LBL[nota]};
+ st.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="false" aria-label="${n} de 5 estrelas" data-n="${n}">${STAR}</button>`).join('');
+ st.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){nota=+b.dataset.n;paint()}});
+ const OPT=['Mais filmes','Mais séries','Mais conteúdo infantil','Mais lançamentos','Mais produções brasileiras','Está ótimo assim'];
+ const ch=document.getElementById('fbch');ch.innerHTML=OPT.map(o=>`<button type="button" class="chip" aria-pressed="false">${o}</button>`).join('');
+ ch.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+ const f=document.getElementById('fbf'),m=document.getElementById('fbm');
+ f.addEventListener('submit',async e=>{e.preventDefault();if(!nota){m.textContent='Escolha de 1 a 5 estrelas para enviar.';st.querySelector('button').focus();return}
+  const mel=[...ch.querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent),com=document.getElementById('fbc').value.trim();
+  const btn=document.getElementById('fbs');btn.disabled=true;m.textContent='Enviando…';
+  try{await sendForm({nota:String(nota),melhorar:mel,comentario:com});f.innerHTML='<div class="fbok"><b>Obrigado!</b>Sua opinião chegou para a equipe Portubras.</div>'}
+  catch(_){btn.disabled=false;m.textContent='Não foi possível enviar agora. Tente de novo em instantes.'}});
+}
 }
 </script>
 </body>
