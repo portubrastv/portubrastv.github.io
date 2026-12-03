@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Portubras TV – Guia de Streaming</title>
+<script>try{var pbT=localStorage.getItem("pb-theme");if(pbT==="light"||pbT==="dark")document.documentElement.dataset.theme=pbT}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -37,6 +38,8 @@ nav .wrap{display:flex;gap:4px 20px;align-items:center;flex-wrap:wrap;padding:10
 .wm{font-family:Anton,sans-serif;font-size:27px;line-height:1;letter-spacing:.02em;color:#fff}
 .wm b{font-weight:400;color:var(--yel)}
 .wm i{font-style:normal;font-family:"Instrument Sans",sans-serif;font-weight:700;font-size:13px;background:var(--red);color:#fff;border-radius:6px;padding:3px 7px;margin-left:6px;vertical-align:5px}
+.thm{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #ffffff40;background:transparent;color:#fff;font:600 15px "Instrument Sans",sans-serif;cursor:pointer;transition:background .2s}
+.thm:hover{background:#ffffff14}.thm svg{width:18px;height:18px}
 nav a.l{text-decoration:none;font-weight:600;padding:10px 2px;border-bottom:2px solid transparent}nav a.l:hover{border-color:var(--yel)}
 /* hero */
 .hero{background:var(--night);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;position:relative;overflow:hidden;isolation:isolate}
@@ -146,7 +149,7 @@ input{flex:1 1 220px}
 footer{background:var(--night);color:#a9b4af;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between;align-items:center}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.slot{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.ev{grid-template-columns:minmax(0,1fr)}.ev .d{font-size:28px}.logo{width:100%}nav a.l{font-size:15px}}
+@media(max-width:600px){.ev{grid-template-columns:minmax(0,1fr)}.ev .d{font-size:28px}.logo{flex:1 1 auto;width:auto;order:-2}.thm{order:-1;margin-left:auto}.thm span{display:none}nav .wrap{justify-content:flex-start}nav a.l{order:1}nav a.l{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,.bulb{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -170,6 +173,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-bet
 <nav><div class="wrap">
   <a class="logo" href="#inicio" aria-label="Portubras TV, início"><svg><use href="#logo"/></svg><span class="wm">PORTU<b>BRAS</b><i>TV</i></span></a>
   <a class="l" href="#universos">Universos</a><a class="l" href="#roleta">Roleta</a><a class="l" href="#tendencias">Tendências</a><a class="l" href="#novidades">Estreias</a><a class="l" href="#top">Top 10</a><a class="l" href="#indicacoes">Catálogo</a>
+  <button class="thm" id="thm" type="button" aria-label="Mudar para tema escuro"><svg id="thm-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"></svg><span id="thm-l">Escuro</span></button>
 </div></nav>
 <div class="flagline"></div>
 
@@ -272,6 +276,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const fmt=n=>n.toFixed(1).replace('.',',');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const V="Verifique no app";
+/* tema claro/escuro */
+const root=document.documentElement,thm=document.getElementById('thm'),thmI=document.getElementById('thm-i'),thmL=document.getElementById('thm-l');
+const SUN='<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>';
+const MOON='<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>';
+const curTheme=()=>root.dataset.theme==='dark'||root.dataset.theme==='light'?root.dataset.theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+function paintThm(){const d=curTheme()==='dark';thmI.innerHTML=d?SUN:MOON;thmL.textContent=d?'Claro':'Escuro';thm.setAttribute('aria-label',d?'Mudar para tema claro':'Mudar para tema escuro')}
+thm.addEventListener('click',()=>{const n=curTheme()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('pb-theme',n)}catch(e){}paintThm()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintThm);
+paintThm();
 // [título, tipo, ano, gêneros, nota|null, plataforma, descrição, humores, "se curtiu"]
 const T=[
  ["Pluribus","Série",2025,["Ficção","Drama"],9.1,"Apple TV","Do criador de Breaking Bad: o mundo muda de repente e uma única mulher parece imune. Liderou os rankings de popularidade.",["tensao","maratona"],"Ruptura, Dark"],
