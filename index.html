@@ -32,13 +32,14 @@ h3{font-size:19px;margin:0;line-height:1.25}
 .flagline{height:3px;opacity:.85;background:linear-gradient(90deg,var(--green) 0 25%,var(--yel) 25% 50%,var(--blue) 50% 60%,var(--pt) 60% 80%,var(--red) 80%)}
 /* nav + logo */
 nav{position:sticky;top:0;z-index:20;background:var(--night);color:#fff}
-nav .wrap{display:flex;gap:4px 20px;align-items:center;flex-wrap:wrap;padding:10px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none}
+nav .wrap{display:flex;gap:10px 20px;align-items:center;flex-wrap:nowrap;padding:10px max(5vw,16px)}
+.nl{display:flex;flex-wrap:wrap;gap:0 18px;justify-content:flex-end;flex:1 1 auto}
+.logo{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none}
 .logo svg{width:42px;height:42px;flex:none}
 .wm{font-family:Anton,sans-serif;font-size:27px;line-height:1;letter-spacing:.02em;color:#fff}
 .wm b{font-weight:400;color:var(--yel)}
 .wm i{font-style:normal;font-family:"Instrument Sans",sans-serif;font-weight:700;font-size:13px;background:var(--red);color:#fff;border-radius:6px;padding:3px 7px;margin-left:6px;vertical-align:5px}
-.thm{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #ffffff40;background:transparent;color:#fff;font:600 15px "Instrument Sans",sans-serif;cursor:pointer;transition:background .2s}
+.thm{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #ffffff40;background:transparent;color:#fff;font:600 15px "Instrument Sans",sans-serif;cursor:pointer;transition:background .2s}
 .thm:hover{background:#ffffff14}.thm svg{width:18px;height:18px}
 nav a.l{text-decoration:none;font-weight:600;padding:10px 2px;border-bottom:2px solid transparent}nav a.l:hover{border-color:var(--yel)}
 /* hero */
@@ -149,7 +150,7 @@ input{flex:1 1 220px}
 footer{background:var(--night);color:#a9b4af;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between;align-items:center}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.slot{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.ev{grid-template-columns:minmax(0,1fr)}.ev .d{font-size:28px}.logo{flex:1 1 auto;width:auto;order:-2}.thm{order:-1;margin-left:auto}.thm span{display:none}nav .wrap{justify-content:flex-start}nav a.l{order:1}nav a.l{font-size:15px}}
+@media(max-width:600px){.ev{grid-template-columns:minmax(0,1fr)}.ev .d{font-size:28px}nav .wrap{flex-wrap:wrap}.logo{flex:1 1 auto}.nl{order:1;flex-basis:100%;justify-content:flex-start}.thm span{display:none}nav a.l{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,.bulb{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -172,7 +173,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-bet
 
 <nav><div class="wrap">
   <a class="logo" href="#inicio" aria-label="Portubras TV, início"><svg><use href="#logo"/></svg><span class="wm">PORTU<b>BRAS</b><i>TV</i></span></a>
-  <a class="l" href="#universos">Universos</a><a class="l" href="#roleta">Roleta</a><a class="l" href="#tendencias">Tendências</a><a class="l" href="#novidades">Estreias</a><a class="l" href="#top">Top 10</a><a class="l" href="#indicacoes">Catálogo</a>
+  <div class="nl"><a class="l" href="#universos">Universos</a><a class="l" href="#roleta">Roleta</a><a class="l" href="#tendencias">Tendências</a><a class="l" href="#novidades">Estreias</a><a class="l" href="#top">Top 10</a><a class="l" href="#indicacoes">Catálogo</a></div>
   <button class="thm" id="thm" type="button" aria-label="Mudar para tema escuro"><svg id="thm-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"></svg><span id="thm-l">Escuro</span></button>
 </div></nav>
 <div class="flagline"></div>
